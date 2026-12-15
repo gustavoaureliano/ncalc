@@ -1,5 +1,5 @@
 CC = gcc
-SANITIZERS = 
+SANITIZERS = -fsanitize=address,undefined
 CFLAGS = -Wall -Werror -Wextra -Wpedantic -g -O0 $(SANITIZERS)
 
 LIBS = raylib
