@@ -6,7 +6,7 @@ LIBS = raylib
 
 PKG_CONFIG ?= pkg-config
 DEPS_CFLAGS := $(shell $(PKG_CONFIG) --cflags $(LIBS))
-DEPS_LIBS := $(shell $(PKG_CONFIG) --libs $(LIBS))
+DEPS_LIBS := $(shell $(PKG_CONFIG) --libs $(LIBS)) -lm
 
 CPPFLAGS = -Iinclude -Isrc $(DEPS_CFLAGS)
 LDLIBS = $(DEPS_LIBS)
