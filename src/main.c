@@ -91,6 +91,7 @@ int main(int argc, char *argv[]) {
 			// 	pixels[32][x] = text_color;
 		}
 	}
+	stbtt_FreeBitmap(bitmap, font_info.userdata);
 	for (size_t i = 0; i < strlen(nums); i++) {
 		unsigned char *num_bitmap = stbtt_GetCodepointBitmap(
 				&font_info,
@@ -111,6 +112,7 @@ int main(int argc, char *argv[]) {
 			}
 		}
 		current_x += width + x_offset;
+		stbtt_FreeBitmap(num_bitmap, font_info.userdata);
 	}
 
 	Image image = {
@@ -128,6 +130,7 @@ int main(int argc, char *argv[]) {
 		DrawTextureEx(texture, (Vector2){0, 0}, 0.0f, SCALE, WHITE);
 		EndDrawing();
 	}
+	free(font_bytes);
 	UnloadTexture(texture);
 	CloseWindow();
 	return 0;
